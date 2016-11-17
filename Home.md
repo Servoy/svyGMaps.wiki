@@ -11,3 +11,13 @@ First add the component to a form and setup the apiKey.  Next you have two optio
 You can add additional styles to the map component using the styleClass data provider.  For more information check out the example solution.
 
 # API Documentation 
+
+## Properties Summary
+
+Type | Name | Summary | Required
+--- |--- | --- | ---
+String | address | Address to lookup | Optional
+String | apiKey | Google Map API Key | Required
+Number | latitude | latitude | Optional
+Number | longitude | longitude | Optional
+String | styleClass | css style for map | Optional
