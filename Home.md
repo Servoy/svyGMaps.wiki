@@ -12,7 +12,7 @@ You can add additional styles to the map component using the styleClass data pro
 
 # API Documentation 
 
-## Properties Summary
+## Properties
 
 Type | Name | Summary | Required
 --- |--- | --- | ---
