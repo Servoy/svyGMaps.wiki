@@ -18,6 +18,6 @@ Type | Name | Summary | Required
 --- |--- | --- | ---
 String | address | Address to lookup | Optional
 String | apiKey | Google Map API Key | Required
-Number | latitude | latitude | Optional
-Number | longitude | longitude | Optional
-String | styleClass | css style for map | Optional
+Number | latitude | Latitude Coordinate | Optional
+Number | longitude | Longitude Coordinate | Optional
+String | styleClass | CSS styles for component | Optional
