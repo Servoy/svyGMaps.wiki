@@ -12,7 +12,7 @@ You can add additional styling to the component using the styleClass data provid
 
 # API Documentation 
 
-## Properties
+## Component Properties
 
 Type | Name | Summary | Required
 --- |--- | --- | ---
