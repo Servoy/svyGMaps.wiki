@@ -3,11 +3,11 @@ Welcome to the svyGMaps wiki!
 This wiki provides comprehensive documentation for using the **svyGMaps** web-component, which allows you to display a location using the Google Maps API within Servoy's NGClient.
 
 # Getting Started
-First import the component using one of the release binaries or via Servoy's Web Package Manager.
+First import the component using one of the release [binaries](https://github.com/Servoy/svyGMaps/releases) or via Servoy's Web Package Manager.
 
-If you like to see a the component in an example, install the included sample solution, svyPDFViewerExample.servoy.
+If you would like to see the component in an example install the included solution, [googleMapsExample.servoy](https://github.com/Servoy/svyGMaps/releases).
 
-The component **requires** a Google Map API key to function properly.  You can get one [here](https://developers.google.com/maps/documentation/javascript/get-api-key) for free.  
+Most importantly the component **requires** a Google Map API key to function properly.  You can get one [here](https://developers.google.com/maps/documentation/javascript/get-api-key) for free.  
 
 # Example Usage
 First add the component to a form and setup the apiKey.  Next you have two options to load a location - either use the **address** or the **latitude/longitude** data provider to pinpoint a location.  If you are using both the address data provider will have the priority.
