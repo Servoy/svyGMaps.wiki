@@ -12,7 +12,7 @@ Most importantly the component **requires** a Google Map API key to function pro
 # Example Usage
 First add the component to a form and setup the apiKey.  Next you have two options to load a location - either use the **address** or the **latitude/longitude** data provider to pinpoint a location.  If you are using both the address data provider will have the priority.
 
-You can add additional styling to the component using the styleClass data provider.  For more information check out the example solution.
+You can add additional styling to the component using the styleClass property.  For more information check out the example solution.
 
 # API Documentation 
 
