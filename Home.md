@@ -30,6 +30,8 @@ markers[] | markers | marker properties | |
 Boolean | streetViewControl | hide streetView control button | | false
 Boolean | zoomControl | hide zoom control button | | false
 dataprovider | zoomLevel | Setting the zoomlevel of the map based on a dataprovider type integer. When no dataprovider the default zoomlevel will be used | | 7
+Boolean | useGoogleMapCluster | Use google maps in combination with clusterview | | false
+Boolean | useGoogleMapDirections | Use google maps in combination with directions | | false
 
 
 ## markers[] Properties
