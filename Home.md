@@ -10,18 +10,39 @@ If you would like to see the component in an example install the included soluti
 Most importantly the component **requires** a Google Map API key to function properly.  You can get one [here](https://developers.google.com/maps/documentation/javascript/get-api-key) for free.  
 
 # Example Usage
-First add the component to a form and setup the apiKey.  Next you have two options to load a location - either use the **address** or the **latitude/longitude** data provider to pinpoint a location.  If you are using both the address data provider will have the priority.
-
-You can add additional styling to the component using the styleClass property.  For more information check out the example solution.
+First add the component to a form and setup the apiKey.  
+Next you can add one or multiple markers to the component.
+This can be done by adding markers in the property panel or from code.
+You can add additional styling to the component using the styleClass property.  
+For more information check out the example solution.
 
 # API Documentation 
 
 ## Component Properties
 
-Type | Name | Summary | Required
+Type | Name | Summary | Required | default
+--- |--- | --- | --- | ---
+String | apiKey | Google Map API Key | **Required** | |
+Boolean | fullscreenControl| hide fullscreen button | | false
+String | mapType | type of mape to show, supported values ["ROADMAP", "SATELLITE","HYBRID","TERRAIN"] | | ROADMAP
+Boolean | mapTypeControl | hide maptype control button | | false
+markers[] | markers | marker properties | |
+Boolean | streetViewControl | hide streetView control button | | false
+Boolean | zoomControl | hide zoom control button | | false
+
+
+## markers[] Properties
+
+Type | Name | Summary | default
 --- |--- | --- | ---
-String | address | Address to lookup | Optional
-String | apiKey | Google Map API Key | Required
-Number | latitude | Latitude Coordinate | Optional
-Number | longitude | Longitude Coordinate | Optional
-String | styleClass | CSS styles for component | Optional
+dataprovider | addressDataprovider | Dataprovider returning a string formated like: "Fred. Roeskestraat 97, Amsterdam, NL". |
+String | addressString | String formated like: "Fred. Roeskestraat 97, Amsterdam, NL". This property will only work when no dataprovider is set. |
+number | latitude | Latitude cordinates. This property will only work when no dataprovider & addressString is set. | 0.0
+number | longitude | Longitude cordinates. This property will only work when no dataprovider & addressString is set. | 0.0
+String | iconLabel | Label to display inside the marker or radius |
+String | tooltip |  Tooltip to show when hovering over a marker or radius |
+String | iconUrl | Url for a marker label to display samples: [Maps default icons](https://sites.google.com/site/gmapsdevelopment) |
+tagstring | infoWindowString | Text or html to show in a popup when clicking on a marker or radius |
+Boolean | drawRadius | Enable when you want to have a radius, will only work when iconUrl is empty | false
+Integer | radiusMeters | Radius size to show, default in googlemaps is meters | 2000
+Color | radiusColor | Radius color | "AA0000"
