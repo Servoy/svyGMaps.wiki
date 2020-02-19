@@ -32,6 +32,10 @@ Boolean | zoomControl | hide zoom control button | | false
 
 
 ## markers[] Properties
+When using in code you can define this type by using:
+
+    /** @type {CustomType<googlemaps-svy-G-Maps.googleMarkers>} */
+	var marker = {}
 
 Type | Name | Summary | default
 --- |--- | --- | ---
@@ -41,7 +45,7 @@ number | latitude | Latitude cordinates. This property will only work when no da
 number | longitude | Longitude cordinates. This property will only work when no dataprovider & addressString is set. | 0.0
 String | iconLabel | Label to display inside the marker or radius |
 String | tooltip |  Tooltip to show when hovering over a marker or radius |
-String | iconUrl | Url for a marker label to display samples: [Maps default icons](https://sites.google.com/site/gmapsdevelopment) |
+String | iconUrl | Url for a marker label to display samples: https://sites.google.com/site/gmapsdevelopment |
 tagstring | infoWindowString | Text or html to show in a popup when clicking on a marker or radius |
 Boolean | drawRadius | Enable when you want to have a radius, will only work when iconUrl is empty | false
 Integer | radiusMeters | Radius size to show, default in googlemaps is meters | 2000
