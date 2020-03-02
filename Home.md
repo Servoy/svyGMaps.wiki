@@ -31,6 +31,7 @@ dataprovider | zoomLevel | Setting the zoomlevel of the map based on a dataprovi
 Boolean | useGoogleMapCluster | Use google maps in combination with clusterview | | false
 Boolean | useGoogleMapDirections | Use google maps in combination with directions | | false
 String | gestureHandling | Setup or Disable  gestureHandling for google maps, supported values ["auto", "greedy","cooperative","none"] | | auto
+routeSettings | directionsSettings | Set route specific settings for calculating the route | |
 
 
 
@@ -53,6 +54,17 @@ tagstring | infoWindowString | Text or html to show in a popup when clicking on 
 Boolean | drawRadius | Enable when you want to have a radius, will only work when iconUrl is empty | false
 Integer | radiusMeters | Radius size to show, default in googlemaps is meters | 2000
 Color | radiusColor | Radius color | "AA0000"
+
+## RouteSettings Property
+
+Type | Name | Summary | default
+--- |--- | --- | ---
+Boolean | optimize | Let google maps optimize the waypoints order | false
+String | travelMode | specifies what mode of transport to use when calculating directions, options: ["driving", "walking","bicycling","transit"] | driving
+Boolean | avoidFerries | when set to true indicates that the calculated route(s) should avoid ferries, if possible | false
+Boolean | avoidHighways | when set to true indicates that the calculated route(s) should avoid major highways, if possible. | false
+Boolean | avoidTolls | when set to true indicates that the calculated route(s) should avoid toll roads, if possible. | false
+
 
 ## API
 
@@ -78,3 +90,9 @@ Api to remove all markers
 Api to force refresh google maps
 
     elements.map.refresh();
+
+### getCalculatedRoute
+Api to get the calculated route back as an object into Servoy
+
+    var routeJson = elements.map.getCalculatedRoute();
+	application.output(JSON.stringify(routeJson))
