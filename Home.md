@@ -96,3 +96,18 @@ Api to get the calculated route back as an object into Servoy
 
     var routeJson = elements.map.getCalculatedRoute();
 	application.output(JSON.stringify(routeJson))
+
+This will return an object:
+
+    {
+        legs: [{
+            start_address: String,
+            end_address: String,
+            distance: String,
+            distance_meters: Number,
+            duration: String,
+            duration_seconds: Number,
+        }],
+        total_distance: Number,
+        total_duration: Number
+    }
