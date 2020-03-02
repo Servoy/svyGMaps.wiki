@@ -14,9 +14,7 @@ First add the component to a form and setup the apiKey.
 Next you can add one or multiple markers to the component.
 This can be done by adding markers in the property panel or from code.
 You can add additional styling to the component using the styleClass property.  
-For more information check out the example solution.
-
-# API Documentation 
+For more information check out the example solution. 
 
 ## Component Properties
 
@@ -32,6 +30,8 @@ Boolean | zoomControl | hide zoom control button | | false
 dataprovider | zoomLevel | Setting the zoomlevel of the map based on a dataprovider type integer. When no dataprovider the default zoomlevel will be used | | 7
 Boolean | useGoogleMapCluster | Use google maps in combination with clusterview | | false
 Boolean | useGoogleMapDirections | Use google maps in combination with directions | | false
+String | gestureHandling | Setup or Disable  gestureHandling for google maps, supported values ["auto", "greedy","cooperative","none"] | | auto
+
 
 
 ## markers[] Properties
@@ -53,3 +53,28 @@ tagstring | infoWindowString | Text or html to show in a popup when clicking on 
 Boolean | drawRadius | Enable when you want to have a radius, will only work when iconUrl is empty | false
 Integer | radiusMeters | Radius size to show, default in googlemaps is meters | 2000
 Color | radiusColor | Radius color | "AA0000"
+
+## API
+
+### newMarkers
+Api to add dynamic markers to google maps.
+Type should be an array with google maps markers.
+    
+    /**@type {Array<CustomType<googlemaps-svy-G-Maps.googleMarkers>>} */
+	var marker = [{addressString: "Fred. Roeskestraat 97, Amsterdam, NL"}];
+	elements.map.newMarkers(marker);
+
+### removeMarker
+Api to remove markers at given index.
+
+    elements.map.removeMarker(5);
+
+### removeAllMarkers
+Api to remove all markers
+
+    elements.map.removeAllMarkers();
+
+### refresh
+Api to force refresh google maps
+
+    elements.map.refresh();
