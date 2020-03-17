@@ -59,7 +59,7 @@ Color | radiusColor | Radius color | "AA0000"
 
 Type | Name | Summary | default
 --- |--- | --- | ---
-Boolean | optimize | Let google maps optimize the waypoints order | false
+Boolean | optimize | Let google maps optimize the waypoints order | true
 String | travelMode | specifies what mode of transport to use when calculating directions, options: ["driving", "walking","bicycling","transit"] | driving
 Boolean | avoidFerries | when set to true indicates that the calculated route(s) should avoid ferries, if possible | false
 Boolean | avoidHighways | when set to true indicates that the calculated route(s) should avoid major highways, if possible. | false
