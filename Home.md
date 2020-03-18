@@ -98,7 +98,6 @@ Function call when the route is changed.
 Sample function:
 
     /**
-    * @param {JSEvent} event
     * @param {{
             legs: Array<{
                 start_address: String,
@@ -113,5 +112,5 @@ Sample function:
         }} route
     *
     */
-    function onRouteChanged(event, route) {
+    function onRouteChanged(route) {
     }
