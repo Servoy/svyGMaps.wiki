@@ -91,23 +91,27 @@ Api to force refresh google maps
 
     elements.map.refresh();
 
-### getCalculatedRoute
-Api to get the calculated route back as an object into Servoy
+## Handlers
+### onRouteChanged
+Function call when the route is changed.
 
-    var routeJson = elements.map.getCalculatedRoute();
-	application.output(JSON.stringify(routeJson))
+Sample function:
 
-This will return an object:
-
-    {
-        legs: [{
-            start_address: String,
-            end_address: String,
-            distance: String,
-            distance_meters: Number,
-            duration: String,
-            duration_seconds: Number,
-        }],
-        total_distance: Number,
-        total_duration: Number
+    /**
+    * @param {JSEvent} event
+    * @param {{
+            legs: Array<{
+                start_address: String,
+                end_address: String,
+                distance: String,
+                distance_meters: Number,
+                duration: String,
+                duration_seconds: Number,
+            }>,
+            total_distance: Number,
+            total_duration: Number
+        }} route
+    *
+    */
+    function onRouteChanged(event, route) {
     }
