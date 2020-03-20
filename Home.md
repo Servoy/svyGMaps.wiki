@@ -27,11 +27,11 @@ Boolean | mapTypeControl | hide maptype control button | | false
 markers[] | markers | marker properties | |
 Boolean | streetViewControl | hide streetView control button | | false
 Boolean | zoomControl | hide zoom control button | | false
-dataprovider | zoomLevel | Setting the zoomlevel of the map based on a dataprovider type integer. When no dataprovider the default zoomlevel will be used | | 7
+dataprovider | zoomLevel | Setting the zoomlevel of the map based on a dataprovider type integer. When no dataprovider the default zoomlevel will be used. Zooming the map will also update the dataprovider | | 7
 Boolean | useGoogleMapCluster | Use google maps in combination with clusterview | | false
 Boolean | useGoogleMapDirections | Use google maps in combination with directions | | false
 String | gestureHandling | Setup or Disable  gestureHandling for google maps, supported values ["auto", "greedy","cooperative","none"] | | auto
-routeSettings | directionsSettings | Set route specific settings for calculating the route | |
+dataprovider | KmlLayerURL | Apply a KML file url to the map | |
 
 
 
@@ -90,6 +90,17 @@ Api to remove all markers
 Api to force refresh google maps
 
     elements.map.refresh();
+
+### centerAtAddress
+Api to center the map at given address
+
+    elements.map.centerAtAddress(shipaddress + ' ' + shipcity + ' ' + shipcountry);
+
+### centerAtLatLng
+Api to center the map at given lat long location
+
+    elements.map.centerAtLatLng(33,-111);
+
 
 ## Handlers
 ### onRouteChanged
