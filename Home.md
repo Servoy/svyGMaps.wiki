@@ -7,7 +7,7 @@ First import the component using one of the release [binaries](https://github.co
 
 If you would like to see the component in an example install the included solution, [googleMapsExample.servoy](https://github.com/Servoy/svyGMaps/releases).
 
-Most importantly the component **requires** a Google Map API key to function properly.  You can get one [here](https://developers.google.com/maps/documentation/javascript/get-api-key) for free.  
+Most importantly the component **requires** a Google Map API key to function properly.  You can get one [here](https://developers.google.com/maps/documentation/javascript/get-api-key) for free.  Make sure to enable the GeoCoding API in addition to the Javascript Map API options.
 
 # Example Usage
 First add the component to a form and setup the apiKey.  
