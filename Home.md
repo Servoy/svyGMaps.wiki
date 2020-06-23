@@ -22,8 +22,10 @@ Type | Name | Summary | Required | default
 --- |--- | --- | --- | ---
 String | apiKey | Google Map API Key | **Required** | |
 Boolean | fullscreenControl| hide fullscreen button | | false
+String[] | mapEvents | any number of map events to be listened to via the onMapEvent handler | | 
 String | mapType | type of mape to show, supported values ["ROADMAP", "SATELLITE","HYBRID","TERRAIN"] | | ROADMAP
-Boolean | mapTypeControl | hide maptype control button | | false
+Boolean | mapTypeControl | hide maptype control button | | false 
+String[] | markerEvents | any number of marker events to be listened to via the onMarkerEvent handler | | 
 markers[] | markers | marker properties | |
 Boolean | streetViewControl | hide streetView control button | | false
 Boolean | zoomControl | hide zoom control button | | false
@@ -33,16 +35,17 @@ Boolean | useGoogleMapDirections | Use google maps in combination with direction
 String | gestureHandling | Setup or Disable  gestureHandling for google maps, supported values ["auto", "greedy","cooperative","none"] | | auto
 dataprovider | KmlLayerURL | Apply a KML file url to the map | |
 
+## Custom types
 
+### googleMarkers
 
-## markers[] Properties
 When using in code you can define this type by using:
 
     /** @type {CustomType<googlemaps-svy-G-Maps.googleMarkers>} */
 	var marker = {}
 
 Type | Name | Summary | default
---- |--- | --- | ---
+-- | --- | ---- | --
 dataprovider | addressDataprovider | Dataprovider returning a string formated like: "Fred. Roeskestraat 97, Amsterdam, NL". |
 String | addressString | String formated like: "Fred. Roeskestraat 97, Amsterdam, NL". This property will only work when no dataprovider is set. |
 number | latitude | Latitude cordinates. This property will only work when no dataprovider & addressString is set. | 0.0
@@ -63,7 +66,7 @@ Boolean | visible | If true, the marker is visible | true
 Integer | zIndex | All markers are displayed on the map in order of their zIndex, with higher values displaying in front | 
 String | markerId | An optional ID that can be set to identify a marker provided to API or callback methods | 
 
-## RouteSettings Property
+### RouteSettings
 
 Type | Name | Summary | default
 --- |--- | --- | ---
@@ -73,6 +76,21 @@ Boolean | avoidFerries | when set to true indicates that the calculated route(s)
 Boolean | avoidHighways | when set to true indicates that the calculated route(s) should avoid major highways, if possible. | false
 Boolean | avoidTolls | when set to true indicates that the calculated route(s) should avoid toll roads, if possible. | false
 
+### latLng
+A latLng is a point in geographical coordinates: latitude and longitude.
+
+Type | Name | Summary | default
+--- |--- | --- | ---
+Number | lat | The latitude | 
+Number | lng | The longitude | 
+
+### latLngBounds
+A latLngBounds instance represents a rectangle in geographical coordinates, including one that crosses the 180 degrees longitudinal meridian.
+
+Type | Name | Summary | default
+--- |--- | --- | ---
+latLng | sw | The soutwest position | 
+latLng | ne | The northeast position | 
 
 ## API
 
@@ -109,10 +127,26 @@ Api to center the map at given lat long location
 
     elements.map.centerAtLatLng(33,-111);
 
+### getBounds
+Returns the lat/lng bounds of the current viewport as a `latLngBounds` object. If more than one copy of the world is visible, the bounds range in longitude from -180 to 180 degrees inclusive. If the map is not yet initialized (i.e. the mapType is still null), or center and zoom have not been set then the result is `null` or `undefined`.
+
+### getCenter
+Returns the position displayed at the center of the map as a `latLng` object.
+
+### fitBounds
+Sets the viewport to contain the given bounds (as `latLngBounds` object).
 
 ## Handlers
 ### onMapEvent
-Callback method for any events assigned in the mapEvents property. 
+Callback method for any events assigned in the mapEvents property.
+
+To listen for map events, use the mapEvents property to assign the events you want to listen for (e.g. "click"). The callback method will be fired whenever one of the events in the mapEvents list is detected and receives the event name and an optional latLng object (Mouse events like "click" only).
+
+### onMarkerEvent
+Callback method for any events assigned in the markerEvents property.
+
+To listen for marker events, use the markerEvents property to assign the events you want to listen for (e.g. "click"). The callback method will be fired whenever one of the events in the markerEvents list is detected and receives the event name, the marker and an optional latLng object (Mouse events like "click" only).
+
 ### onRouteChanged
 Function call when the route is changed.
 
