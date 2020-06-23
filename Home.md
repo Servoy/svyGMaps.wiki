@@ -54,6 +54,14 @@ tagstring | infoWindowString | Text or html to show in a popup when clicking on 
 Boolean | drawRadius | Enable when you want to have a radius, will only work when iconUrl is empty | false
 Integer | radiusMeters | Radius size to show, default in googlemaps is meters | 2000
 Color | radiusColor | Radius color | "AA0000"
+Boolean | draggable | If true, the marker can be dragged | false
+String | animation | Any of the animation options (BOUNCE, DROP) | 
+Boolean | clickable | If true, the marker receives mouse and touch events | true
+Boolean | crossOnDrag | If false, disables cross that appears beneath the marker when dragging | true
+Number | opacity | The marker's opacity between 0.0 and 1.0 | 
+Boolean | visible | If true, the marker is visible | true
+Integer | zIndex | All markers are displayed on the map in order of their zIndex, with higher values displaying in front | 
+String | markerId | An optional ID that can be set to identify a marker provided to API or callback methods | 
 
 ## RouteSettings Property
 
@@ -103,6 +111,8 @@ Api to center the map at given lat long location
 
 
 ## Handlers
+### onMapEvent
+Callback method for any events assigned in the mapEvents property. 
 ### onRouteChanged
 Function call when the route is changed.
 
