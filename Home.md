@@ -20,6 +20,7 @@ Table of contents
   * [getBounds](#getbounds)
   * [getCenter](#getcenter)
   * [fitBounds](#fitbounds)
+  * [setOptions](#setoptions)
 * [Handlers](#handlers)
   * [onMapEvent](#onmapevent)
   * [onMarkerEvent](#onmarkerevent)
@@ -183,6 +184,9 @@ Returns the position displayed at the center of the map as a `latLng` object.
 
 ### fitBounds
 Sets the viewport to contain the given bounds (as `latLngBounds` object).
+
+### setOptions
+Sets Google Maps options. See here: https://developers.google.com/maps/documentation/javascript/reference/map#MapOptions the list of available options.
 
 ## Handlers
 
